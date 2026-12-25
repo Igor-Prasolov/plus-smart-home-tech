@@ -57,6 +57,12 @@
                 <version>${springdoc-openapi-starter.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.48</version>
+            </dependency>
+
             <!--    GRPC dependencies management        -->
             <dependency>
                 <groupId>net.devh</groupId>
@@ -84,6 +90,8 @@
 
             <!--    / GRPC dependencies management        -->
         </dependencies>
+
+
     </dependencyManagement>
 
     <build>

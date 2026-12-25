@@ -1,4 +1,52 @@
 @namespace("ru.yandex.practicum.kafka.telemetry.event")
 protocol SensorEventProtocol {
 
+    // климат датчик
+    record ClimateSensorAvro {
+        int temperature_c;
+        int humidity;
+        int co2_level;
+    }
+
+    // датчик света
+    record LightSensorAvro {
+       int link_quality;
+       int luminosity;
+    }
+
+    // датчик движения
+    record MotionSensorAvro {
+        int link_quality;
+        boolean motion;
+        int voltage;
+    }
+
+    // датчик переключателя
+    record SwitchSensorAvro {
+        boolean state;
+    }
+
+    // датчик температуры
+    record TemperatureSensorAvro {
+        string id;
+        string hubId;
+        timestamp_ms timestamp;
+        int temperature_c;
+        int temperature_f;
+    }
+
+    // запись о событии, связанного с сенсором
+    record SensorEventAvro {
+        string id;
+        string hubId;
+        timestamp_ms timestamp;
+        union {
+                ClimateSensorAvro,
+                LightSensorAvro,
+                MotionSensorAvro,
+                SwitchSensorAvro,
+                TemperatureSensorAvro
+                } payload;
+        }
+
 }
